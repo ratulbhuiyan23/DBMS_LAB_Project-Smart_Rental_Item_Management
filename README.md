@@ -1,5 +1,10 @@
 # Smart Rental Item Management System
 
+## Project Stages
+
+- **Stage 1:** [View stage 1 code and date](https://github.com/ratulbhuiyan23/DBMS_LAB_Project-Smart_Rental_Item_Management/commit/a6a8ae6) (commit `a6a8ae6`, "Add files via upload")
+- **Full project:** current version on the `main` branch
+
 **Course:** CSE 2319 - DBMS Lab Work  
 **Team:** Orion
 

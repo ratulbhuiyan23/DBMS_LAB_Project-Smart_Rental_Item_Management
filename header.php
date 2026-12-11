@@ -1,4 +1,8 @@
 <?php
+/*
+ * header.php - top bar (brand + menu) and flash messages on every page.
+ * $pageTitle and $active come from the page file.
+ */
 $active = $active ?? "";
 function nav_link($file, $label, $key, $active) {
     $cls = ($active === $key) ? ' class="current" aria-current="page"' : '';
@@ -27,8 +31,11 @@ function nav_link($file, $label, $key, $active) {
       </a>
       <nav class="nav">
         <?php
-        nav_link("index.php", "Dashboard", "dashboard", $active);
-        nav_link("users.php", "Users",     "users",     $active);
+        nav_link("index.php",   "Dashboard",  "dashboard", $active);
+        nav_link("users.php",   "Users",      "users",     $active);
+        nav_link("items.php",   "Items",      "items",     $active);
+        nav_link("rent.php",    "New Rental", "rent",      $active);
+        nav_link("rentals.php", "Rentals",    "rentals",   $active);
         ?>
       </nav>
     </div>

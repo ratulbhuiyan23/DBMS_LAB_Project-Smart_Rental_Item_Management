@@ -1,76 +1,87 @@
 # Smart Rental Item Management System
 
-**Course:** CSE 2319 - Database Management System Lab  
-**Team:** Orion  
-**Stage:** 1 - User management (`users` table)
+**Course:** CSE 2319 - DBMS Lab Work  
+**Team:** Orion
 
-A rental shop system built with PHP and MySQL. It will manage users, rental items, rentals, payments, stock and late fines. The project is submitted in stages. This stage covers the `users` table and its full functionality.
+This project is a simple rental management system made with PHP and MySQL. It manages customers, admins, rental items, payments, stock, returns, and late fines.
 
-## Stage 1 Features
+The system uses three database tables: `users`, `items`, and `rentals`. It also uses two views: `rental_summary` and `overdue_rentals`.
 
-- Dashboard with user counts (total, customers, admins, joined in last 7 days) and the latest users
-- Add a user (customer or admin)
-- Edit a user's name, email, phone and role
-- Delete a user
-- Search users by name, email or phone, and filter by role
-- Input checks: valid email, phone format, no duplicate email
-- The last admin cannot be deleted or changed to a customer
-
-## The `users` Table
-
-| Column | Type | Rule |
-|---|---|---|
-| `user_id` | INT | Primary key, auto increment |
-| `full_name` | VARCHAR(100) | Required, cannot be blank |
-| `email` | VARCHAR(120) | Required, unique |
-| `phone` | VARCHAR(15) | Optional |
-| `role` | VARCHAR(20) | `customer` or `admin` (CHECK), default `customer` |
-| `created_at` | TIMESTAMP | Filled automatically with the current time |
-
-Customers and admins are kept in one table and separated by `role`. In the next stages, `rentals` will refer to this table to show who rented an item and which admin verified the payment.
-
-## Requirements
+## 1. Requirements
 
 - MySQL Server and MySQL Workbench
 - XAMPP (Apache and PHP)
 - A web browser
 
-## Setup
+## 2. Database Setup
 
-1. Start MySQL.
-2. Open `database.sql` in MySQL Workbench and run all of it (lightning bolt button). It creates the `project_dbms` database with an empty `users` table.
-3. Copy the `SmartRental_Stage1` folder into `C:\xampp\htdocs\`.
-4. Start Apache in the XAMPP Control Panel.
-5. Open `http://localhost/SmartRental_Stage1/`
+1. Start your MySQL Server.
+2. Open MySQL Workbench and connect to your local MySQL server.
+3. Open the `database.sql` file from this project.
+4. Select all the SQL code and click the lightning bolt button to run it.
+5. The database `project_dbms`, its three tables, and two views will be created automatically.
 
-**Warning:** running `database.sql` deletes and recreates the `project_dbms` database.
+**Important:** Running `database.sql` again will delete the existing project tables and views before creating them again. Back up any data you want to keep before running it.
 
-## Database Connection
+## 3. PHP Project Setup
 
-`config.php` tries MySQL on port `3307` first and then on port `3306` (the XAMPP default, root user, empty password).
+1. Extract the project folder from the ZIP file.
+2. Copy the `SmartRental` folder into your XAMPP `htdocs` folder. The location should be similar to:
 
-If your MySQL root user has a password, create `config.local.php` next to `config.php`:
+   `C:\xampp\htdocs\SmartRental`
 
-```php
-<?php
-$localPassword = "your_password";
-```
+3. Open `config.php` and check the MySQL host, port, database name, username, and password. They must match your MySQL Server settings.
+4. Start Apache from the XAMPP Control Panel. MySQL must also be running.
+5. Open this address in your browser:
 
-This file is listed in `.gitignore`, so the password is not uploaded to GitHub.
+   `http://localhost/SmartRental/`
 
-## Project Files
+## 4. Main Database Tables
 
-| File | Purpose |
-|---|---|
-| `database.sql` | Creates the database, the empty `users` table |
-| `config.php` | Database connection and small helper functions |
-| `users.php` | User management page |
-| `header.php`, `footer.php` | Shared page layout |
-| `index.php` | Dashboard page |
-| `style.css` | Page design |
+- **users:** Stores customer and admin information. The `role` column identifies each user as a customer or admin.
+- **items:** Stores item names, categories, daily rent, stock, and availability.
+- **rentals:** Stores each rental request, customer, item, quantity, dates, payment information, rental status, return date, fine, and the admin who verified payment.
 
-## Next Stages
+The `rentals` table connects the `users` and `items` tables.
 
-- `items` table: rental items, categories, daily rent and stock
-- `rentals` table: joins users and items, with payment, return and late fine
-- Reports using SQL joins, grouping and views
+## 5. Main Features
+
+- Add and manage customers, admins, and rental items.
+- Create a rental for one customer and one item with a selected quantity.
+- Calculate the rental amount using the daily rent stored in the database.
+- Reduce item stock when a rental is saved.
+- Save the rental and stock update together using a database transaction.
+- Submit a payment method and transaction ID for checking.
+- Let an admin mark a payment as Paid and save the selected admin's ID.
+- Activate a rental only after its payment is marked Paid.
+- Return an item, calculate a late fine, and add the returned quantity to stock.
+- Cancel a rental and return its quantity to stock.
+- Keep rental history. Rental records cannot be deleted.
+- Show combined information using SQL JOIN and database views.
+
+## 6. Payment and Rental Process
+
+1. Create a rental. Its status is `Pending` and its payment status is `Unpaid`.
+2. Submit a payment method and transaction ID. The payment status becomes `Pending`.
+3. Select an admin and click **Mark Paid** after checking the payment.
+4. Click **Activate** to activate the rental.
+5. When the item is returned, enter the actual return date and click **Return**.
+6. The system calculates the late fine, if there is any, and returns the quantity to stock.
+
+This is a manual payment verification process. It does not use an automatic payment gateway.
+
+## 7. Late Fine Calculation
+
+The fine is calculated using this formula:
+
+`Fine = Late days × Daily rent × Quantity × 50%`
+
+The fine rate can be changed in `config.php` using the `$FINE_RATE` value.
+
+## 8. Important Notes
+
+- The database name in `config.php` must be `project_dbms`.
+- The MySQL port and password in `config.php` must match your local MySQL Server.
+- The database starts empty. Add users and items from the web pages before creating a rental.
+- The payment process is for project demonstration. The current project does not have a real customer/admin login system, so admin actions are not protected by login.
+- `queries.sql` has sample SQL queries (JOIN, GROUP BY, views, subqueries, and a transaction). Run them in MySQL Workbench after adding some data.

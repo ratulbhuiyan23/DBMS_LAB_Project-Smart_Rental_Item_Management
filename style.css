@@ -1,9 +1,15 @@
+/* ==========================================================
+   Smart Rental Item Management System - UI theme
+   Palette: Kochi Kola Pata (tender banana-leaf green), warm cream,
+   muted sage, soft beige, dark olive text.
+   Change the colours in :root only.
+   ========================================================== */
 :root {
   /* Brand greens */
   --leaf-700: #3b6527;
-  --leaf-600: #4a7a31;   
+  --leaf-600: #4a7a31;   /* primary: buttons, active nav */
   --leaf-500: #5f9140;
-  --leaf-100: #e3eed6;   
+  --leaf-100: #e3eed6;   /* soft green tint */
 
   /* Sage (secondary) */
   --sage-100: #eef2e4;
@@ -11,14 +17,14 @@
   --sage-400: #a9bd96;
 
   /* Cream and beige (surfaces, borders) */
-  --cream: #faf6ea;      
-  --card: #fffdf7;       
+  --cream: #faf6ea;      /* page background */
+  --card: #fffdf7;       /* cards, tables */
   --beige-100: #f4eedc;
-  --beige-200: #e8dfc7;  
-  --beige-300: #d9cdae;  
+  --beige-200: #e8dfc7;  /* borders */
+  --beige-300: #d9cdae;  /* input borders */
 
   /* Text */
-  --ink: #2b3318;        
+  --ink: #2b3318;        /* dark olive */
   --ink-soft: #5d6647;
   --ink-mute: #858c6f;
 
@@ -34,7 +40,7 @@
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
-html { -webkit-text-size-adjust: 100%; overflow-y: scroll; scrollbar-gutter: stable; }
+html { -webkit-text-size-adjust: 100%; overflow-y: scroll; scrollbar-gutter: stable; } /* scrollbar shob page e thake, tai page left-right jhakay na */
 body {
   font-family: var(--font);
   font-size: 15px;
@@ -275,8 +281,3 @@ td form.inline:first-child { margin-top: 0; }
   .nav a { padding: 7px 12px; font-size: .85rem; }
   .grid-2 { grid-template-columns: 1fr; }
 }
-
-a.btn { text-decoration: none; }
-.filter { margin: 0 0 16px; }
-.filter input[type=search] { width: 260px; }
-.form-actions-row { display: flex; gap: 8px; align-items: end; }

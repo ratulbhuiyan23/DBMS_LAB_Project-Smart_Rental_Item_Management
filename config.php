@@ -1,15 +1,12 @@
 <?php
-$host   = "127.0.0.1";
-$dbname = "project_dbms";
-$user   = "root";
+// config.php - database connection ar helper function
 
-$localPassword = "";
-if (file_exists(__DIR__ . "/config.local.php")) {
-    require __DIR__ . "/config.local.php";
-}
-
+// Age 3307 (Workbench MySQL80), na pele 3306 (XAMPP MySQL) e connect kore
+$host    = "127.0.0.1";
+$dbname  = "project_dbms";
+$user    = "root";
 $servers = [
-    ["port" => "3307", "password" => $localPassword],
+    ["port" => "3307", "password" => "ratul26"],
     ["port" => "3306", "password" => ""],
 ];
 
@@ -36,15 +33,25 @@ if ($pdo === null) {
          <body style=\"font-family:Segoe UI,Arial,sans-serif;background:#faf6ea;color:#2b3318;max-width:640px;margin:60px auto;padding:0 20px\">
          <h3>Cannot connect to the database</h3>
          <p style=\"line-height:1.7;margin:10px 0\">1) Check that MySQL is running.<br>
-            2) Check the ports and password in config.php.<br>
-            3) Run database.sql to create the project_dbms database.</p>
+            2) Check the password and ports in config.php.<br>
+            3) Check that the project_dbms database and tables exist (run database.sql).</p>
          <pre style=\"background:#fffdf7;border:1px solid #e8dfc7;border-radius:10px;padding:12px;white-space:pre-wrap\">" . htmlspecialchars($lastError) . "</pre></body>");
 }
 
-$ROLES = ["customer", "admin"];
+$AVAILABILITY    = ["Available", "Unavailable"];
+$PAYMENT_METHODS = ["bKash", "Nagad"];
+$ROLES           = ["customer", "admin"];
+
+// Late fine rate (0.5 = daily rent er 50%)
+$FINE_RATE = 0.5;
 
 function e($value) {
     return htmlspecialchars((string)$value);
+}
+
+function taka($value) {
+    $v = (float)$value;
+    return ($v == (int)$v) ? number_format($v, 0) : number_format($v, 2);
 }
 
 function post($key) {

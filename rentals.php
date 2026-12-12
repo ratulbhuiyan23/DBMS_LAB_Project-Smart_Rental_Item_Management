@@ -138,7 +138,7 @@ require "header.php";
           <td class="money">৳ <?= taka($r['total_amount']) ?></td>
           <td class="money"><?= $r['fine_amount'] > 0 ? '৳ ' . taka($r['fine_amount']) : '—' ?></td>
 
-          <!-- Status + action -->
+        //status
           <td>
             <div class="stack">
               <div>
@@ -183,8 +183,7 @@ require "header.php";
               <?php endif; ?>
             </div>
           </td>
-
-          <!-- Payment -->
+        //payment 
           <td>
             <div class="stack pay">
               <?php if ($r['payment_status'] == 'Unpaid'): ?>

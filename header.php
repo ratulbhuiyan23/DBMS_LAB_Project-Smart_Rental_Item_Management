@@ -1,8 +1,5 @@
 <?php
-/*
- * header.php - top bar (brand + menu) and flash messages on every page.
- * $pageTitle and $active come from the page file.
- */
+
 $active = $active ?? "";
 function nav_link($file, $label, $key, $active) {
     $cls = ($active === $key) ? ' class="current" aria-current="page"' : '';

@@ -1,17 +1,7 @@
 <?php
-/*
- * rentals.php - Rental list + payment + return + late fine
- * ----------------------------------------------------------
- * Payment flow (manual, gateway nai):
- *   Unpaid  -> customer method + transaction reference dey  -> Pending
- *   Pending -> admin provider er record check kore "Mark Paid" -> Paid
- * Note: classroom demo, tai admin login nai. Real project e admin
- * action gulo login diye protect korte hobe.
- * ----------------------------------------------------------
- */
+
 require "config.php";
 
-// ---------- 1. PAY: customer reference submit (Unpaid -> Pending) ----------
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'pay') {
     $method = $_POST['payment_method'] ?? '';
     $txn    = trim($_POST['transaction_id'] ?? '');
@@ -29,7 +19,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'pay')
     }
 }
 
-// ---------- 2. VERIFY: admin Paid kore (Pending -> Paid), admin er id rental e save hoy ----------
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'verify') {
     try {
         $stmt = $pdo->prepare("UPDATE rentals SET payment_status = 'Paid', verified_by = :admin
@@ -45,7 +34,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'verif
     }
 }
 
-// ---------- 3. ACTIVATE: Pending -> Active (payment Paid hole tobei) ----------
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'activate') {
     $stmt = $pdo->prepare("UPDATE rentals SET status = 'Active'
         WHERE rental_id = :id AND status = 'Pending' AND payment_status = 'Paid'");
@@ -56,8 +44,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'activ
     go("rentals.php", "A rental can be activated only after its payment is Paid.", "error");
 }
 
-// ---------- 4. RETURN: item ferot (Active -> Returned) + late fine + stock ferot ----------
-// Fine = late din x daily rent x quantity x $FINE_RATE (late na hole 0)
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'return') {
     try {
         $date = $_POST['actual_return_date'] ?? date('Y-m-d');
@@ -74,7 +60,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'retur
             throw new Exception("No active rental was found.");
         }
 
-        // stock ferot dey
         $pdo->prepare("UPDATE items i JOIN rentals r ON r.item_id = i.item_id
             SET i.stock = i.stock + r.quantity, i.availability = 'Available'
             WHERE r.rental_id = :id")->execute([':id' => $_POST['id']]);
@@ -87,7 +72,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'retur
     }
 }
 
-// ---------- 5. CANCEL: Pending/Active rental bad + stock ferot ----------
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'cancel') {
     try {
         $pdo->beginTransaction();
@@ -111,8 +95,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'cance
     }
 }
 
-// ---------- 6. LIST ----------
-// JOIN users + items. LEFT JOIN: je admin verify korse tar nam (na thakle NULL)
 $rentals = $pdo->query("
     SELECT r.*, u.full_name, i.item_name, a.full_name AS admin_name,
            IF(r.status = 'Active' AND r.return_date < CURDATE(), 1, 0) AS is_late

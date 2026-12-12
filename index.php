@@ -1,10 +1,7 @@
 <?php
-/*
- * index.php - Dashboard (shudhu main tothyo: koyta rental cholche, ke ki nise)
- */
+
 require "config.php";
 
-// 1. Summary card er number (simple COUNT / SUM)
 $stats = $pdo->query("
     SELECT
         (SELECT COUNT(*) FROM rentals WHERE status = 'Active')                                    AS active_rentals,
@@ -13,7 +10,6 @@ $stats = $pdo->query("
         (SELECT COALESCE(SUM(stock), 0) FROM items)                                               AS units_in_stock
 ")->fetch();
 
-// 2. VIEW (rental_summary): ekhon kon customer kon item niye ache
 $current = $pdo->query("
     SELECT rental_id, customer, item_name, quantity, return_date, status, payment_status,
            IF(status = 'Active' AND return_date < CURDATE(), 1, 0) AS is_late
@@ -22,7 +18,6 @@ $current = $pdo->query("
     ORDER BY return_date
 ")->fetchAll();
 
-// 3. VIEW (rental_summary): ferot asha item gulor details (notun ferot age)
 $returned = $pdo->query("
     SELECT rental_id, customer, item_name, quantity, return_date, actual_return_date, total_amount, fine_amount
     FROM rental_summary

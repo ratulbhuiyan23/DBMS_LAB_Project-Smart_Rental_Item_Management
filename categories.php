@@ -1,10 +1,8 @@
 <?php
-/*
- * categories.php - Categories table er page (ADD, DELETE, LIST)
- */
+
 require "config.php";
 
-// ---------- 1. ADD ----------
+// Add
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'add') {
     try {
         $stmt = $pdo->prepare("INSERT INTO categories (category_name) VALUES (:name)");
@@ -15,7 +13,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'add')
     }
 }
 
-// ---------- 2. DELETE ----------
+// Delete
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'delete') {
     try {
         $stmt = $pdo->prepare("DELETE FROM categories WHERE category_id = :id");
@@ -29,8 +27,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'delet
     }
 }
 
-// ---------- 3. LIST ----------
-// LEFT JOIN + COUNT: protita category te koyta item ache
+// List
 $categories = $pdo->query("
     SELECT c.*, COUNT(i.item_id) AS item_count
     FROM categories c

@@ -1,11 +1,8 @@
 <?php
-/*
- * items.php - Items table er page (ADD, TOGGLE availability, DELETE, LIST)
- * category ekhon items table er ekta column (alada table nai).
- */
+
 require "config.php";
 
-// ---------- 1. ADD ----------
+// Add
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'add') {
     try {
         $sql = "INSERT INTO items (item_name, category, daily_rent, stock, availability)
@@ -24,7 +21,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'add')
     }
 }
 
-// ---------- 2. UPDATE: Available <-> Unavailable ----------
+// UPDATE: Available or Unavailable 
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'toggle') {
     try {
         $stmt = $pdo->prepare("UPDATE items
@@ -37,7 +34,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'toggl
     }
 }
 
-// ---------- 3. DELETE ----------
+// DELETE 
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'delete') {
     try {
         $stmt = $pdo->prepare("DELETE FROM items WHERE item_id = :id");
@@ -51,7 +48,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'delet
     }
 }
 
-// ---------- 4. LIST ----------
+// LIST
 $items = $pdo->query("SELECT * FROM items ORDER BY item_id")->fetchAll();
 
 $pageTitle = "Items";

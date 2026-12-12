@@ -1,5 +1,4 @@
--- Smart Rental Item Management System - Sample SQL queries
--- Run these in MySQL Workbench after adding some data from the web pages.
+--Sample SQL Queries
 
 USE project_dbms;
 

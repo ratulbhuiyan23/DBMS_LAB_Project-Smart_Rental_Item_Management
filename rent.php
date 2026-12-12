@@ -1,14 +1,5 @@
 <?php
-/*
- * rent.php - Notun rental request toiri
- * ----------------------------------------------------------
- * Ekta form theke rentals table e 1 ta row jay (1 customer + 1 item + quantity).
- * Total = daily_rent x quantity x rental din
- * daily_rent database theke ana hoy (browser er price bishshash kora hoy na).
- * TRANSACTION: rental save ar item er stock komano ek shathe hoy,
- * kono ekta fail korle duitai bad (rollback).
- * ----------------------------------------------------------
- */
+
 require "config.php";
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'add') {
@@ -26,11 +17,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'add')
             throw new Exception("The return date cannot be earlier than the rental date.");
         }
         $days = $start->diff($end)->days;
-        if ($days < 1) $days = 1;               // minimum 1 din
+        if ($days < 1) $days = 1;              
 
         $pdo->beginTransaction();
 
-        // customer kina check
         $check = $pdo->prepare("SELECT role FROM users WHERE user_id = :id");
         $check->execute([':id' => $userId]);
         $role = $check->fetchColumn();
@@ -38,7 +28,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'add')
             throw new Exception("Only customers can rent items.");
         }
 
-        // item er price + stock database theke ane (FOR UPDATE: onno keu ek shathe change korte parbe na)
+        // item er price + stock database theke ane
         $stmt = $pdo->prepare("SELECT daily_rent, stock, availability FROM items WHERE item_id = :id FOR UPDATE");
         $stmt->execute([':id' => $itemId]);
         $item = $stmt->fetch();
@@ -51,7 +41,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'add')
 
         $total = $item['daily_rent'] * $qty * $days;
 
-        // 1) rentals e row (status = Pending, payment_status = Unpaid default)
         $stmt = $pdo->prepare("INSERT INTO rentals (user_id, item_id, quantity, rental_date, return_date, total_amount)
                                VALUES (:u, :i, :q, :s, :e, :t)");
         $stmt->execute([

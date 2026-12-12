@@ -1,4 +1,4 @@
--- Smart Rental Item Management System - Database Schema (MySQL)
+--Database Schema (MySQL)
 
 CREATE DATABASE IF NOT EXISTS project_dbms;
 USE project_dbms;

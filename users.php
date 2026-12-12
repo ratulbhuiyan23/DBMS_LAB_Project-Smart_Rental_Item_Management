@@ -1,11 +1,8 @@
 <?php
-/*
- * users.php - Manage customers and admins.
- * Role changes are allowed; users with rental history cannot be deleted.
- */
+
 require "config.php";
 
-// ---------- 1. ADD ----------
+// Add
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'add') {
     try {
         $stmt = $pdo->prepare("
@@ -27,7 +24,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'add')
     }
 }
 
-// ---------- 2. CHANGE ROLE ----------
+// Change Role
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'change_role') {
     $id = (int)($_POST['id'] ?? 0);
     $newRole = $_POST['role'] ?? '';
@@ -49,7 +46,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'chang
     }
 }
 
-// ---------- 3. DELETE ----------
+// Delete
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'delete') {
     $id = (int)($_POST['id'] ?? 0);
 
@@ -78,7 +75,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'delet
     }
 }
 
-// ---------- 4. LIST ----------
+// List
 $users = $pdo->query("
     SELECT
         u.*,

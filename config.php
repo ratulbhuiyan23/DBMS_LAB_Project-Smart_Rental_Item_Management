@@ -1,7 +1,5 @@
 <?php
-// config.php - database connection ar helper function
-
-// Age 3307 (Workbench MySQL80), na pele 3306 (XAMPP MySQL) e connect kore
+// Age 3307 (Workbench MySQL80), tarpor na pele 3306 (XAMPP MySQL) e connect kore
 $host    = "127.0.0.1";
 $dbname  = "project_dbms";
 $user    = "root";
